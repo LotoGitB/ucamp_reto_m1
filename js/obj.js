@@ -1,5 +1,5 @@
 class Pokemon {
-    constructor(name, number, type, height, weight, category, weaknesses) {
+    constructor(name, number, type, height, weight, category, weaknesses, img, description) {
         this.name = name;
         this.number = number;
         this.type = type;
@@ -7,6 +7,8 @@ class Pokemon {
         this.weight = weight;
         this.category = category;
         this.weaknesses = weaknesses;
+        this.img = img;
+        this.description = description;
     }
 
     saludo() {
@@ -15,203 +17,199 @@ class Pokemon {
 }
 
 const pokemon_pool = [
-    new Pokemon("Bulbasaur", 1, "Grass/Poison", 0.7, 6.9, "Seed Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Ivysaur", 2, "Grass/Poison", 1.0, 13.0, "Seed Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Venusaur", 3, "Grass/Poison", 2.0, 100.0, "Seed Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Charmander", 4, "Fire", 0.6, 8.5, "Lizard Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Charmeleon", 5, "Fire", 1.1, 19.0, "Flame Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Charizard", 6, "Fire/Flying", 1.7, 90.5, "Flame Pokémon", ["Water", "Electric", "Rock"]),
-    new Pokemon("Squirtle", 7, "Water", 0.5, 9.0, "Tiny Turtle Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Wartortle", 8, "Water", 1.0, 22.5, "Turtle Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Blastoise", 9, "Water", 1.6, 85.5, "Shellfish Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Caterpie", 10, "Bug", 0.3, 2.9, "Worm Pokémon", ["Fire", "Flying", "Rock"]),
-    new Pokemon("Metapod", 11, "Bug", 0.7, 9.9, "Cocoon Pokémon", ["Fire", "Flying", "Rock"]),
-    new Pokemon("Butterfree", 12, "Bug/Flying", 1.1, 32.0, "Butterfly Pokémon", ["Fire", "Electric", "Ice", "Rock"]),
-    new Pokemon("Weedle", 13, "Bug/Poison", 0.3, 3.2, "Hair Pokémon", ["Fire", "Psychic", "Flying", "Rock"]),
-    new Pokemon("Kakuna", 14, "Bug/Poison", 0.6, 10.0, "Cocoon Pokémon", ["Fire", "Psychic", "Flying", "Rock"]),
-    new Pokemon("Beedrill", 15, "Bug/Poison", 1.0, 29.5, "Poison Bee Pokémon", ["Fire", "Psychic", "Flying", "Rock"]),
-    new Pokemon("Pidgey", 16, "Normal/Flying", 0.3, 1.8, "Tiny Bird Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Pidgeotto", 17, "Normal/Flying", 1.1, 30.0, "Bird Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Pidgeot", 18, "Normal/Flying", 1.5, 39.5, "Bird Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Rattata", 19, "Normal", 0.3, 3.5, "Mouse Pokémon", ["Fighting"]),
-    new Pokemon("Raticate", 20, "Normal", 0.7, 18.5, "Mouse Pokémon", ["Fighting"]),
-    new Pokemon("Spearow", 21, "Normal/Flying", 0.3, 2.0, "Tiny Bird Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Fearow", 22, "Normal/Flying", 1.2, 38.0, "Beak Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Ekans", 23, "Poison", 2.0, 6.9, "Snake Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Arbok", 24, "Poison", 3.5, 65.0, "Cobra Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Pikachu", 25, "Electric", 0.4, 6.0, "Mouse Pokémon", ["Ground"]),
-    new Pokemon("Raichu", 26, "Electric", 0.8, 30.0, "Mouse Pokémon", ["Ground"]),
-    new Pokemon("Sandshrew", 27, "Ground", 0.6, 12.0, "Mouse Pokémon", ["Water", "Grass", "Ice"]),
-    new Pokemon("Sandslash", 28, "Ground", 1.0, 29.5, "Mouse Pokémon", ["Water", "Grass", "Ice"]),
-    new Pokemon("Nidoran♀", 29, "Poison", 0.4, 7.0, "Poison Pin Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Nidorina", 30, "Poison", 0.8, 20.0, "Poison Pin Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Nidoqueen", 31, "Poison/Ground", 1.3, 60.0, "Drill Pokémon", ["Water", "Ice", "Psychic", "Ground"]),
-    new Pokemon("Nidoran♂", 32, "Poison", 0.5, 9.0, "Poison Pin Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Nidorino", 33, "Poison", 0.9, 19.5, "Poison Pin Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Nidoking", 34, "Poison/Ground", 1.4, 62.0, "Drill Pokémon", ["Water", "Ice", "Psychic", "Ground"]),
-    new Pokemon("Clefairy", 35, "Normal", 0.6, 7.5, "Fairy Pokémon", ["Fighting"]),
-    new Pokemon("Clefable", 36, "Normal", 1.3, 40.0, "Fairy Pokémon", ["Fighting"]),
-    new Pokemon("Vulpix", 37, "Fire", 0.6, 9.9, "Fox Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Ninetales", 38, "Fire", 1.1, 19.9, "Fox Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Jigglypuff", 39, "Normal", 0.5, 5.5, "Balloon Pokémon", ["Fighting"]),
-    new Pokemon("Wigglytuff", 40, "Normal", 1.0, 12.0, "Balloon Pokémon", ["Fighting"]),
-    new Pokemon("Zubat", 41, "Poison/Flying", 0.8, 7.5, "Bat Pokémon", ["Electric", "Psychic", "Ice", "Rock"]),
-    new Pokemon("Golbat", 42, "Poison/Flying", 1.6, 55.0, "Bat Pokémon", ["Electric", "Psychic", "Ice", "Rock"]),
-    new Pokemon("Oddish", 43, "Grass/Poison", 0.5, 5.4, "Weed Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Gloom", 44, "Grass/Poison", 0.8, 8.6, "Weed Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Vileplume", 45, "Grass/Poison", 1.2, 18.6, "Flower Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Paras", 46, "Bug/Grass", 0.3, 5.4, "Mushroom Pokémon", ["Fire", "Flying", "Psychic", "Bug", "Ice"]),
-    new Pokemon("Parasect", 47, "Bug/Grass", 1.0, 29.5, "Mushroom Pokémon", ["Fire", "Flying", "Psychic", "Bug", "Ice"]),
-    new Pokemon("Venonat", 48, "Bug/Poison", 1.0, 30.0, "Insect Pokémon", ["Fire", "Flying", "Psychic", "Rock"]),
-    new Pokemon("Venomoth", 49, "Bug/Poison", 1.5, 12.5, "Poison Moth Pokémon", ["Fire", "Flying", "Psychic", "Rock"]),
-    new Pokemon("Diglett", 50, "Ground", 0.2, 0.8, "Mole Pokémon", ["Water", "Grass", "Ice"]),
-    new Pokemon("Dugtrio", 51, "Ground", 0.7, 33.3, "Mole Pokémon", ["Water", "Grass", "Ice"]),
-    new Pokemon("Meowth", 52, "Normal", 0.4, 4.2, "Scratch Cat Pokémon", ["Fighting"]),
-    new Pokemon("Persian", 53, "Normal", 1.0, 32.0, "Classy Cat Pokémon", ["Fighting"]),
-    new Pokemon("Psyduck", 54, "Water", 0.8, 19.6, "Duck Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Golduck", 55, "Water", 1.7, 76.6, "Duck Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Mankey", 56, "Fighting", 0.5, 28.0, "Pig Monkey Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Primeape", 57, "Fighting", 1.0, 32.0, "Pig Monkey Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Growlithe", 58, "Fire", 0.7, 19.0, "Puppy Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Arcanine", 59, "Fire", 1.9, 155.0, "Legendary Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Poliwag", 60, "Water", 0.6, 12.4, "Tadpole Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Poliwhirl", 61, "Water", 1.0, 20.0, "Tadpole Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Poliwrath", 62, "Water/Fighting", 1.3, 54.0, "Tadpole Pokémon", ["Electric", "Grass", "Flying", "Psychic"]),
-    new Pokemon("Abra", 63, "Psychic", 0.9, 19.5, "Psi Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Kadabra", 64, "Psychic", 1.3, 56.5, "Psi Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Alakazam", 65, "Psychic", 1.5, 48.0, "Psi Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Machop", 66, "Fighting", 0.8, 19.5, "Superpower Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Machoke", 67, "Fighting", 1.5, 70.5, "Superpower Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Machamp", 68, "Fighting", 1.6, 130.0, "Superpower Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Bellsprout", 69, "Grass/Poison", 0.7, 4.0, "Flower Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Weepinbell", 70, "Grass/Poison", 1.0, 6.4, "Flycatcher Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Victreebel", 71, "Grass/Poison", 1.7, 15.5, "Flycatcher Pokémon", ["Fire", "Ice", "Psychic", "Flying"]),
-    new Pokemon("Tentacool", 72, "Water/Poison", 0.9, 45.5, "Jellyfish Pokémon", ["Electric", "Ground", "Psychic", "Rock"]),
-    new Pokemon("Tentacruel", 73, "Water/Poison", 1.6, 55.0, "Jellyfish Pokémon", ["Electric", "Ground", "Psychic", "Rock"]),
-    new Pokemon("Geodude", 74, "Rock/Ground", 0.4, 20.0, "Rock Pokémon", ["Water", "Grass", "Ice", "Fighting"]),
-    new Pokemon("Graveler", 75, "Rock/Ground", 1.0, 105.0, "Rock Pokémon", ["Water", "Grass", "Ice", "Fighting"]),
-    new Pokemon("Golem", 76, "Rock/Ground", 1.4, 300.0, "Megaton Pokémon", ["Water", "Grass", "Ice", "Fighting"]),
-    new Pokemon("Ponyta", 77, "Fire", 1.0, 30.0, "Fire Horse Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Rapidash", 78, "Fire", 1.7, 95.0, "Fire Horse Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Slowpoke", 79, "Water/Psychic", 1.2, 36.0, "Dopey Pokémon", ["Bug", "Ghost", "Electric", "Grass"]),
-    new Pokemon("Slowbro", 80, "Water/Psychic", 1.6, 78.5, "Hermit Crab Pokémon", ["Bug", "Ghost", "Electric", "Grass"]),
-    new Pokemon("Magnemite", 81, "Electric/Steel", 0.3, 6.0, "Magnet Pokémon", ["Fire", "Fighting", "Ground"]),
-    new Pokemon("Magneton", 82, "Electric/Steel", 1.0, 60.0, "Magnet Pokémon", ["Fire", "Fighting", "Ground"]),
-    new Pokemon("Farfetch'd", 83, "Normal/Flying", 0.8, 15.0, "Wild Duck Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Doduo", 84, "Normal/Flying", 1.4, 39.2, "Twin Bird Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Dodrio", 85, "Normal/Flying", 1.8, 85.2, "Three Bird Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Seel", 86, "Water", 1.1, 90.0, "Sea Lion Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Dewgong", 87, "Water/Ice", 1.7, 120.0, "Sea Lion Pokémon", ["Electric", "Grass", "Rock", "Fighting"]),
-    new Pokemon("Grimer", 88, "Poison", 0.9, 30.0, "Sludge Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Muk", 89, "Poison", 1.2, 30.0, "Sludge Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Shellder", 90, "Water", 0.3, 4.0, "Bivalve Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Cloyster", 91, "Water/Ice", 1.5, 132.5, "Bivalve Pokémon", ["Electric", "Grass", "Rock", "Fighting"]),
-    new Pokemon("Gastly", 92, "Ghost/Poison", 1.3, 0.1, "Gas Pokémon", ["Psychic", "Ghost", "Dark"]),
-    new Pokemon("Haunter", 93, "Ghost/Poison", 1.6, 0.1, "Gas Pokémon", ["Psychic", "Ghost", "Dark"]),
-    new Pokemon("Gengar", 94, "Ghost/Poison", 1.5, 40.5, "Shadow Pokémon", ["Psychic", "Ghost", "Dark"]),
-    new Pokemon("Onix", 95, "Rock/Ground", 8.8, 210.0, "Rock Snake Pokémon", ["Water", "Grass", "Ice", "Fighting"]),
-    new Pokemon("Drowzee", 96, "Psychic", 1.0, 32.4, "Hypnosis Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Hypno", 97, "Psychic", 1.6, 75.6, "Hypnosis Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Krabby", 98, "Water", 0.4, 6.5, "Pincer Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Kingler", 99, "Water", 1.3, 60.0, "Pincer Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Voltorb", 100, "Electric", 0.5, 10.4, "Ball Pokémon", ["Ground"]),
-    new Pokemon("Electrode", 101, "Electric", 1.2, 66.6, "Ball Pokémon", ["Ground"]),
-    new Pokemon("Exeggcute", 102, "Grass/Psychic", 0.4, 2.5, "Egg Pokémon", ["Fire", "Ice", "Bug", "Flying", "Ghost", "Dark"]),
-    new Pokemon("Exeggutor", 103, "Grass/Psychic", 2.0, 120.0, "Coconut Pokémon", ["Fire", "Ice", "Bug", "Flying", "Ghost", "Dark"]),
-    new Pokemon("Cubone", 104, "Ground", 0.4, 6.5, "Lonely Pokémon", ["Water", "Grass", "Ice"]),
-    new Pokemon("Marowak", 105, "Ground", 1.0, 45.0, "Bone Keeper Pokémon", ["Water", "Grass", "Ice"]),
-    new Pokemon("Hitmonlee", 106, "Fighting", 1.5, 49.8, "Kicking Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Hitmonchan", 107, "Fighting", 1.4, 50.2, "Punching Pokémon", ["Flying", "Psychic", "Fairy"]),
-    new Pokemon("Lickitung", 108, "Normal", 1.2, 65.5, "Licking Pokémon", ["Fighting"]),
-    new Pokemon("Koffing", 109, "Poison", 0.6, 1.0, "Poison Gas Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Weezing", 110, "Poison", 1.2, 9.5, "Toxic Pokémon", ["Ground", "Psychic"]),
-    new Pokemon("Rhyhorn", 111, "Ground/Rock", 1.0, 115.0, "Spikes Pokémon", ["Water", "Grass", "Ice", "Fighting"]),
-    new Pokemon("Rhydon", 112, "Ground/Rock", 1.9, 120.0, "Drill Pokémon", ["Water", "Grass", "Ice", "Fighting"]),
-    new Pokemon("Chansey", 113, "Normal", 1.1, 34.6, "Egg Pokémon", ["Fighting"]),
-    new Pokemon("Tangela", 114, "Grass", 1.0, 35.0, "Vine Pokémon", ["Fire", "Ice", "Poison", "Flying"]),
-    new Pokemon("Kangaskhan", 115, "Normal", 2.2, 210.0, "Parent Pokémon", ["Fighting"]),
-    new Pokemon("Horsea", 116, "Water", 0.4, 8.0, "Seahorse Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Seadra", 117, "Water", 1.2, 25.0, "Seahorse Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Goldeen", 118, "Water", 0.6, 15.0, "Goldfish Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Seaking", 119, "Water", 1.3, 39.0, "Goldfish Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Staryu", 120, "Water", 0.8, 34.5, "Starshape Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Starmie", 121, "Water/Psychic", 1.1, 80.0, "Mysterious Pokémon", ["Electric", "Grass", "Bug", "Ghost"]),
-    new Pokemon("Mr. Mime", 122, "Psychic", 1.3, 54.5, "Barrier Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Scyther", 123, "Bug/Flying", 1.5, 56.0, "Mantis Pokémon", ["Electric", "Ice", "Rock"]),
-    new Pokemon("Jynx", 124, "Ice/Psychic", 1.4, 40.6, "Human Shape Pokémon", ["Fire", "Bug", "Rock", "Dark"]),
-    new Pokemon("Electabuzz", 125, "Electric", 1.1, 61.0, "Electric Pokémon", ["Ground"]),
-    new Pokemon("Magmar", 126, "Fire", 1.3, 44.5, "Spitfire Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Pinsir", 127, "Bug", 1.5, 55.0, "Stag Beetle Pokémon", ["Fire", "Flying", "Rock"]),
-    new Pokemon("Tauros", 128, "Normal", 1.4, 88.4, "Wild Bull Pokémon", ["Fighting"]),
-    new Pokemon("Magikarp", 129, "Water", 0.9, 10.0, "Fish Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Gyarados", 130, "Water/Flying", 6.5, 235.0, "Atrocious Pokémon", ["Electric", "Rock"]),
-    new Pokemon("Lapras", 131, "Water/Ice", 2.5, 220.0, "Transport Pokémon", ["Electric", "Grass", "Rock", "Fighting"]),
-    new Pokemon("Ditto", 132, "Normal", 0.3, 4.0, "Transform Pokémon", ["Fighting"]),
-    new Pokemon("Eevee", 133, "Normal", 0.3, 6.5, "Evolution Pokémon", ["Fighting"]),
-    new Pokemon("Vaporeon", 134, "Water", 1.0, 29.0, "Bubble Jet Pokémon", ["Electric", "Grass"]),
-    new Pokemon("Jolteon", 135, "Electric", 0.8, 24.5, "Lightning Pokémon", ["Ground"]),
-    new Pokemon("Flareon", 136, "Fire", 0.9, 25.0, "Flame Pokémon", ["Water", "Ground", "Rock"]),
-    new Pokemon("Porygon", 137, "Normal", 0.8, 36.5, "Virtual Pokémon", ["Fighting"]),
-    new Pokemon("Omanyte", 138, "Rock/Water", 0.4, 7.5, "Spiral Pokémon", ["Electric", "Grass", "Fighting", "Ground"]),
-    new Pokemon("Omastar", 139, "Rock/Water", 1.0, 35.0, "Spiral Pokémon", ["Electric", "Grass", "Fighting", "Ground"]),
-    new Pokemon("Kabuto", 140, "Rock/Water", 0.5, 11.5, "Shellfish Pokémon", ["Electric", "Grass", "Fighting", "Ground"]),
-    new Pokemon("Kabutops", 141, "Rock/Water", 1.3, 40.5, "Shellfish Pokémon", ["Electric", "Grass", "Fighting", "Ground"]),
-    new Pokemon("Aerodactyl", 142, "Rock/Flying", 1.8, 59.0, "Fossil Pokémon", ["Water", "Electric", "Ice"]),
-    new Pokemon("Snorlax", 143, "Normal", 2.1, 460.0, "Sleeping Pokémon", ["Fighting"]),
-    new Pokemon("Articuno", 144, "Ice/Flying", 1.7, 55.4, "Freeze Pokémon", ["Rock", "Electric", "Fire", "Steel"]),
-    new Pokemon("Zapdos", 145, "Electric/Flying", 1.6, 52.6, "Electric Pokémon", ["Rock", "Ice"]),
-    new Pokemon("Moltres", 146, "Fire/Flying", 2.0, 60.0, "Flame Pokémon", ["Water", "Electric", "Rock"]),
-    new Pokemon("Dratini", 147, "Dragon", 1.8, 3.3, "Dragon Pokémon", ["Ice", "Dragon", "Fairy"]),
-    new Pokemon("Dragonair", 148, "Dragon", 4.0, 16.5, "Dragon Pokémon", ["Ice", "Dragon", "Fairy"]),
-    new Pokemon("Dragonite", 149, "Dragon/Flying", 2.2, 210.0, "Dragon Pokémon", ["Ice", "Rock", "Dragon", "Fairy"]),
-    new Pokemon("Mewtwo", 150, "Psychic", 2.0, 122.0, "Genetic Pokémon", ["Bug", "Ghost", "Dark"]),
-    new Pokemon("Mew", 151, "Psychic", 0.4, 4.0, "New Species Pokémon", ["Bug", "Ghost", "Dark"])
+    new Pokemon("Bulbasaur", 1, "Grass/Poison", 0.7, 6.9, "Seed Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png", "A strange seed was planted on its back at birth. The plant sprouts and grows with this POKéMON."),
+    new Pokemon("Ivysaur", 2, "Grass/Poison", 1.0, 13.0, "Seed Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/2.png", "When the bulb on its back grows large, it appears to lose the ability to stand on its hind legs."),
+    new Pokemon("Venusaur", 3, "Grass/Poison", 2.0, 100.0, "Seed Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/3.png", "The plant blooms when it is absorbing solar energy. It stays on the move to seek sunlight."),
+    new Pokemon("Charmander", 4, "Fire", 0.6, 8.5, "Lizard Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png", "Obviously prefers hot places. When it rains, steam is said to spout from the tip of its tail."),
+    new Pokemon("Charmeleon", 5, "Fire", 1.1, 19.0, "Flame Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png", "When it swings its burning tail, it elevates the temperature to unbearably high levels."),
+    new Pokemon("Charizard", 6, "Fire/Flying", 1.7, 90.5, "Flame Pokémon", ["Water", "Electric", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png", "Spits fire that is hot enough to melt boulders. Known to cause forest fires unintentionally."),
+    new Pokemon("Squirtle", 7, "Water", 0.5, 9.0, "Tiny Turtle Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png", "After birth, its back swells and hardens into a shell. Powerfully sprays foam from its mouth."),
+    new Pokemon("Wartortle", 8, "Water", 1.0, 22.5, "Turtle Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png", "Often hides in water to stalk unwary prey. For swimming fast, it moves its ears to maintain balance."),
+    new Pokemon("Blastoise", 9, "Water", 1.6, 85.5, "Shellfish Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/9.png", "A brutal POKéMON with pressurized water jets on its shell. They are used for high speed tackles."),
+    new Pokemon("Caterpie", 10, "Bug", 0.3, 2.9, "Worm Pokémon", ["Fire", "Flying", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10.png", "Its short feet are tipped with suction pads that enable it to tirelessly climb slopes and walls."),
+    new Pokemon("Metapod", 11, "Bug", 0.7, 9.9, "Cocoon Pokémon", ["Fire", "Flying", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/11.png", "This POKéMON is vulnerable to attack while its shell is soft, exposing its weak and tender body."),
+    new Pokemon("Butterfree", 12, "Bug/Flying", 1.1, 32.0, "Butterfly Pokémon", ["Fire", "Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png", "In battle, it flaps its wings at high speed to release highly toxic dust into the air."),
+    new Pokemon("Weedle", 13, "Bug/Poison", 0.3, 3.2, "Hair Pokémon", ["Fire", "Psychic", "Flying", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/13.png", "Often found in forests, eating leaves. It has a sharp venomous stinger on its head."),
+    new Pokemon("Kakuna", 14, "Bug/Poison", 0.6, 10.0, "Cocoon Pokémon", ["Fire", "Psychic", "Flying", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/14.png", "Almost incapable of moving, this POKéMON can only harden its shell to protect itself from predators."),
+    new Pokemon("Beedrill", 15, "Bug/Poison", 1.0, 29.5, "Poison Bee Pokémon", ["Fire", "Psychic", "Flying", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/15.png", "It has three poisonous stingers on its forelegs and its tail. They are used to jab its enemy repeatedly."),
+    new Pokemon("Pidgey", 16, "Normal/Flying", 0.3, 1.8, "Tiny Bird Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/16.png", "A common sight in forests and woods. It flaps its wings at ground level to kick up blinding sand."),
+    new Pokemon("Pidgeotto", 17, "Normal/Flying", 1.1, 30.0, "Bird Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/17.png", "Very protective of its sprawling territorial area, this POKéMON will fiercely peck at any intruder."),
+    new Pokemon("Pidgeot", 18, "Normal/Flying", 1.5, 39.5, "Bird Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png", "When hunting, it skims the surface of water at high speed to pick off unwary prey such as MAGIKARP."),
+    new Pokemon("Rattata", 19, "Normal", 0.3, 3.5, "Mouse Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png", "Bites anything when it attacks. Small and very quick, it is a common sight in many places."),
+    new Pokemon("Raticate", 20, "Normal", 0.7, 18.5, "Mouse Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/20.png", "It uses its whis­ kers to maintain its balance. It apparently slows down if they are cut off."),
+    new Pokemon("Spearow", 21, "Normal/Flying", 0.3, 2.0, "Tiny Bird Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/21.png", "It flaps its small wings busily to fly. Using its beak, it searches in grass for prey."),
+    new Pokemon("Fearow", 22, "Normal/Flying", 1.2, 38.0, "Beak Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/22.png", "With its huge and magnificent wings, it can keep aloft without ever having to land for rest."),
+    new Pokemon("Ekans", 23, "Poison", 2.0, 6.9, "Snake Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png", "Moves silently and stealthily. Eats the eggs of birds, such as PIDGEY and SPEAROW, whole."),
+    new Pokemon("Arbok", 24, "Poison", 3.5, 65.0, "Cobra Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/24.png", "It is rumored that the ferocious warning markings on its belly differ from area to area."),
+    new Pokemon("Pikachu", 25, "Electric", 0.4, 6.0, "Mouse Pokémon", ["Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png", "When several of these POKéMON gather, their electricity could build and cause lightning storms."),
+    new Pokemon("Raichu", 26, "Electric", 0.8, 30.0, "Mouse Pokémon", ["Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png", "Its long tail serves as a ground to protect itself from its own high-voltage power."),
+    new Pokemon("Sandshrew", 27, "Ground", 0.6, 12.0, "Mouse Pokémon", ["Water", "Grass", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png", "Burrows deep underground in arid locations far from water. It only emerges to hunt for food."),
+    new Pokemon("Sandslash", 28, "Ground", 1.0, 29.5, "Mouse Pokémon", ["Water", "Grass", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/28.png", "Curls up into a spiny ball when threatened. It can roll while curled up to attack or escape."),
+    new Pokemon("Nidoran♀", 29, "Poison", 0.4, 7.0, "Poison Pin Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png", "Although small, its venomous barbs render this POKéMON dangerous. The female has smaller horns."),
+    new Pokemon("Nidorina", 30, "Poison", 0.8, 20.0, "Poison Pin Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/30.png", "The female's horn develops slowly. Prefers physical attacks such as clawing and biting."),
+    new Pokemon("Nidoqueen", 31, "Poison/Ground", 1.3, 60.0, "Drill Pokémon", ["Water", "Ice", "Psychic", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/31.png", "Its hard scales provide strong protection. It uses its hefty bulk to execute powerful moves."),
+    new Pokemon("Nidoran♂", 32, "Poison", 0.5, 9.0, "Poison Pin Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png", "Stiffens its ears to sense danger. The larger its horns, the more powerful its secreted venom."),
+    new Pokemon("Nidorino", 33, "Poison", 0.9, 19.5, "Poison Pin Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/33.png", "An aggressive POKéMON that is quick to attack. The horn on its head secretes a powerful venom."),
+    new Pokemon("Nidoking", 34, "Poison/Ground", 1.4, 62.0, "Drill Pokémon", ["Water", "Ice", "Psychic", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/34.png", "It uses its powerful tail in battle to smash, constrict, then break the prey's bones."),
+    new Pokemon("Clefairy", 35, "Normal", 0.6, 7.5, "Fairy Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/35.png", "Its magical and cute appeal has many admirers. It is rare and found only in certain areas."),
+    new Pokemon("Clefable", 36, "Normal", 1.3, 40.0, "Fairy Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/36.png", "A timid fairy POKéMON that is rarely seen. It will run and hide the moment it senses people."),
+    new Pokemon("Vulpix", 37, "Fire", 0.6, 9.9, "Fox Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/37.png", "At the time of birth, it has just one tail. The tail splits from its tip as it grows older."),
+    new Pokemon("Ninetales", 38, "Fire", 1.1, 19.9, "Fox Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png", "Very smart and very vengeful. Grabbing one of its many tails could result in a 1000-year curse."),
+    new Pokemon("Jigglypuff", 39, "Normal", 0.5, 5.5, "Balloon Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/39.png", "When its huge eyes light up, it sings a mysteriously soothing melody that lulls its enemies to sleep."),
+    new Pokemon("Wigglytuff", 40, "Normal", 1.0, 12.0, "Balloon Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/40.png", "The body is soft and rubbery. When angered, it will suck in air and inflate itself to an enormous size."),
+    new Pokemon("Zubat", 41, "Poison/Flying", 0.8, 7.5, "Bat Pokémon", ["Electric", "Psychic", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/41.png", "Forms colonies in perpetually dark places. Uses ultrasonic waves to identify and approach targets."),
+    new Pokemon("Golbat", 42, "Poison/Flying", 1.6, 55.0, "Bat Pokémon", ["Electric", "Psychic", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/42.png", "Once it strikes, it will not stop draining energy from the victim even if it gets too heavy to fly."),
+    new Pokemon("Oddish", 43, "Grass/Poison", 0.5, 5.4, "Weed Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/43.png", "During the day, it keeps its face buried in the ground. At night, it wanders around sowing its seeds."),
+    new Pokemon("Gloom", 44, "Grass/Poison", 0.8, 8.6, "Weed Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/44.png", "The fluid that oozes from its mouth isn't drool. It is a nectar that is used to attract prey."),
+    new Pokemon("Vileplume", 45, "Grass/Poison", 1.2, 18.6, "Flower Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/45.png", "It has the world’s largest petals. With every step, the petals shake out heavy clouds of toxic pollen."),
+    new Pokemon("Paras", 46, "Bug/Grass", 0.3, 5.4, "Mushroom Pokémon", ["Fire", "Flying", "Psychic", "Bug", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/46.png", "Burrows to suck tree roots. The mushrooms on its back grow by draw­ ing nutrients from the bug host."),
+    new Pokemon("Parasect", 47, "Bug/Grass", 1.0, 29.5, "Mushroom Pokémon", ["Fire", "Flying", "Psychic", "Bug", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/47.png", "A host-parasite pair in which the parasite mushroom has taken over the host bug. Prefers damp places."),
+    new Pokemon("Venonat", 48, "Bug/Poison", 1.0, 30.0, "Insect Pokémon", ["Fire", "Flying", "Psychic", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/48.png", "Lives in the shadows of tall trees where it eats insects. It is attracted by light at night."),
+    new Pokemon("Venomoth", 49, "Bug/Poison", 1.5, 12.5, "Poison Moth Pokémon", ["Fire", "Flying", "Psychic", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/49.png", "The dustlike scales covering its wings are color-coded to indicate the kinds of poison it has."),
+    new Pokemon("Diglett", 50, "Ground", 0.2, 0.8, "Mole Pokémon", ["Water", "Grass", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/50.png", "Lives about one yard underground where it feeds on plant roots. It sometimes appears above ground."),
+    new Pokemon("Dugtrio", 51, "Ground", 0.7, 33.3, "Mole Pokémon", ["Water", "Grass", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/51.png", "A team of DIGLETT triplets. It triggers huge earthquakes by burrowing 60 miles underground."),
+    new Pokemon("Meowth", 52, "Normal", 0.4, 4.2, "Scratch Cat Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/52.png", "It washes its face regularly to keep the coin on its forehead spotless. It doesn’t get along with Galarian Meowth."),
+    new Pokemon("Persian", 53, "Normal", 1.0, 32.0, "Classy Cat Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/53.png", "Although its fur has many admirers, it is tough to raise as a pet because of its fickle meanness."),
+    new Pokemon("Psyduck", 54, "Water", 0.8, 19.6, "Duck Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/54.png", "While lulling its enemies with its vacant look, this wily POKéMON will use psychokinetic powers."),
+    new Pokemon("Golduck", 55, "Water", 1.7, 76.6, "Duck Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/55.png", "Often seen swim­ ming elegantly by lake shores. It is often mistaken for the Japanese monster, Kappa."),
+    new Pokemon("Mankey", 56, "Fighting", 0.5, 28.0, "Pig Monkey Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/56.png", "Extremely quick to anger. It could be docile one moment then thrashing away the next instant."),
+    new Pokemon("Primeape", 57, "Fighting", 1.0, 32.0, "Pig Monkey Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png", "Always furious and tenacious to boot. It will not abandon chasing its quarry until it is caught."),
+    new Pokemon("Growlithe", 58, "Fire", 0.7, 19.0, "Puppy Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/58.png", "Very protective of its territory. It will bark and bite to repel intruders from its space."),
+    new Pokemon("Arcanine", 59, "Fire", 1.9, 155.0, "Legendary Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/59.png", "A POKéMON that has been admired since the past for its beauty. It runs agilely as if on wings."),
+    new Pokemon("Poliwag", 60, "Water", 0.6, 12.4, "Tadpole Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/60.png", "Its newly grown legs prevent it from running. It appears to prefer swimming than trying to stand."),
+    new Pokemon("Poliwhirl", 61, "Water", 1.0, 20.0, "Tadpole Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/61.png", "Capable of living in or out of water. When out of water, it sweats to keep its body slimy."),
+    new Pokemon("Poliwrath", 62, "Water/Fighting", 1.3, 54.0, "Tadpole Pokémon", ["Electric", "Grass", "Flying", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/62.png", "An adept swimmer at both the front crawl and breast stroke. Easily overtakes the best human swimmers."),
+    new Pokemon("Abra", 63, "Psychic", 0.9, 19.5, "Psi Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/63.png", "Using its ability to read minds, it will identify impending danger and TELEPORT to safety."),
+    new Pokemon("Kadabra", 64, "Psychic", 1.3, 56.5, "Psi Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/64.png", "It emits special alpha waves from its body that induce headaches just by being close by."),
+    new Pokemon("Alakazam", 65, "Psychic", 1.5, 48.0, "Psi Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png", "Its brain can out­ perform a super­ computer. Its intelligence quotient is said to be 5,000."),
+    new Pokemon("Machop", 66, "Fighting", 0.8, 19.5, "Superpower Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png", "Loves to build its muscles. It trains in all styles of martial arts to become even stronger."),
+    new Pokemon("Machoke", 67, "Fighting", 1.5, 70.5, "Superpower Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/67.png", "Its muscular body is so powerful, it must wear a power save belt to be able to regulate its motions."),
+    new Pokemon("Machamp", 68, "Fighting", 1.6, 130.0, "Superpower Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png", "Using its heavy muscles, it throws powerful punches that can send the victim clear over the horizon."),
+    new Pokemon("Bellsprout", 69, "Grass/Poison", 0.7, 4.0, "Flower Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/69.png", "A carnivorous POKéMON that traps and eats bugs. It uses its root feet to soak up needed moisture."),
+    new Pokemon("Weepinbell", 70, "Grass/Poison", 1.0, 6.4, "Flycatcher Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png", "It spits out POISONPOWDER to immobilize the enemy and then finishes it with a spray of ACID."),
+    new Pokemon("Victreebel", 71, "Grass/Poison", 1.7, 15.5, "Flycatcher Pokémon", ["Fire", "Ice", "Psychic", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png", "Said to live in huge colonies deep in jungles, although no one has ever returned from there."),
+    new Pokemon("Tentacool", 72, "Water/Poison", 0.9, 45.5, "Jellyfish Pokémon", ["Electric", "Ground", "Psychic", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/72.png", "Drifts in shallow seas. Anglers who hook them by accident are often punished by its stinging acid."),
+    new Pokemon("Tentacruel", 73, "Water/Poison", 1.6, 55.0, "Jellyfish Pokémon", ["Electric", "Ground", "Psychic", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/73.png", "The tentacles are normally kept short. On hunts, they are extended to ensnare and immobilize prey."),
+    new Pokemon("Geodude", 74, "Rock/Ground", 0.4, 20.0, "Rock Pokémon", ["Water", "Grass", "Ice", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/74.png", "Found in fields and mountains. Mistaking them for boulders, people often step or trip on them."),
+    new Pokemon("Graveler", 75, "Rock/Ground", 1.0, 105.0, "Rock Pokémon", ["Water", "Grass", "Ice", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/75.png", "Rolls down slopes to move. It rolls over any obstacle without slowing or changing its direction."),
+    new Pokemon("Golem", 76, "Rock/Ground", 1.4, 300.0, "Megaton Pokémon", ["Water", "Grass", "Ice", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/76.png", "Its boulder-like body is extremely hard. It can easily withstand dynamite blasts without damage."),
+    new Pokemon("Ponyta", 77, "Fire", 1.0, 30.0, "Fire Horse Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/77.png", "Its hooves are 10 times harder than diamonds. It can trample anything completely flat in little time."),
+    new Pokemon("Rapidash", 78, "Fire", 1.7, 95.0, "Fire Horse Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/78.png", "Very competitive, this POKéMON will chase anything that moves fast in the hopes of racing it."),
+    new Pokemon("Slowpoke", 79, "Water/Psychic", 1.2, 36.0, "Dopey Pokémon", ["Bug", "Ghost", "Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/79.png", "Incredibly slow and dopey. It takes 5 seconds for it to feel pain when under attack."),
+    new Pokemon("Slowbro", 80, "Water/Psychic", 1.6, 78.5, "Hermit Crab Pokémon", ["Bug", "Ghost", "Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/80.png", "The SHELLDER that is latched onto SLOWPOKE's tail is said to feed on the host's left over scraps."),
+    new Pokemon("Magnemite", 81, "Electric/Steel", 0.3, 6.0, "Magnet Pokémon", ["Fire", "Fighting", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/81.png", "Uses anti-gravity to stay suspended. Appears without warning and uses THUNDER WAVE and similar moves."),
+    new Pokemon("Magneton", 82, "Electric/Steel", 1.0, 60.0, "Magnet Pokémon", ["Fire", "Fighting", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/82.png", "Formed by several MAGNEMITEs linked together. They frequently appear when sunspots flare up."),
+    new Pokemon("Farfetch'd", 83, "Normal/Flying", 0.8, 15.0, "Wild Duck Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/83.png", "The sprig of green onions it holds is its weapon. It is used much like a metal sword."),
+    new Pokemon("Doduo", 84, "Normal/Flying", 1.4, 39.2, "Twin Bird Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/84.png", "A bird that makes up for its poor flying with its fast foot speed. Leaves giant footprints."),
+    new Pokemon("Dodrio", 85, "Normal/Flying", 1.8, 85.2, "Three Bird Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/85.png", "Uses its three brains to execute complex plans. While two heads sleep, one head stays awake."),
+    new Pokemon("Seel", 86, "Water", 1.1, 90.0, "Sea Lion Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/86.png", "The protruding horn on its head is very hard. It is used for bashing through thick ice."),
+    new Pokemon("Dewgong", 87, "Water/Ice", 1.7, 120.0, "Sea Lion Pokémon", ["Electric", "Grass", "Rock", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png", "Stores thermal energy in its body. Swims at a steady 8 knots even in intensely cold waters."),
+    new Pokemon("Grimer", 88, "Poison", 0.9, 30.0, "Sludge Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png", "Appears in filthy areas. Thrives by sucking up polluted sludge that is pumped out of factories."),
+    new Pokemon("Muk", 89, "Poison", 1.2, 30.0, "Sludge Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/89.png", "Thickly covered with a filthy, vile sludge. It is so toxic, even its footprints contain poison."),
+    new Pokemon("Shellder", 90, "Water", 0.3, 4.0, "Bivalve Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/90.png", "Its hard shell repels any kind of attack. It is vulnerable only when its shell is open."),
+    new Pokemon("Cloyster", 91, "Water/Ice", 1.5, 132.5, "Bivalve Pokémon", ["Electric", "Grass", "Rock", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/91.png", "When attacked, it launches its horns in quick volleys. Its innards have never been seen."),
+    new Pokemon("Gastly", 92, "Ghost/Poison", 1.3, 0.1, "Gas Pokémon", ["Psychic", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png", "Almost invisible, this gaseous POKéMON cloaks the target and puts it to sleep without notice."),
+    new Pokemon("Haunter", 93, "Ghost/Poison", 1.6, 0.1, "Gas Pokémon", ["Psychic", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png", "Because of its ability to slip through block walls, it is said to be from an­ other dimension."),
+    new Pokemon("Gengar", 94, "Ghost/Poison", 1.5, 40.5, "Shadow Pokémon", ["Psychic", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/94.png", "Under a full moon, this POKéMON likes to mimic the shadows of people and laugh at their fright."),
+    new Pokemon("Onix", 95, "Rock/Ground", 8.8, 210.0, "Rock Snake Pokémon", ["Water", "Grass", "Ice", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/95.png", "As it grows, the stone portions of its body harden to become similar to a diamond, but colored black."),
+    new Pokemon("Drowzee", 96, "Psychic", 1.0, 32.4, "Hypnosis Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/96.png", "Puts enemies to sleep then eats their dreams. Occasionally gets sick from eating bad dreams."),
+    new Pokemon("Hypno", 97, "Psychic", 1.6, 75.6, "Hypnosis Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/97.png", "When it locks eyes with an enemy, it will use a mix of PSI moves such as HYPNOSIS and CONFUSION."),
+    new Pokemon("Krabby", 98, "Water", 0.4, 6.5, "Pincer Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/98.png", "Its pincers are not only powerful weapons, they are used for balance when walking sideways."),
+    new Pokemon("Kingler", 99, "Water", 1.3, 60.0, "Pincer Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png", "The large pincer has 10000 hp of crushing power. However, its huge size makes it unwieldy to use."),
+    new Pokemon("Voltorb", 100, "Electric", 0.5, 10.4, "Ball Pokémon", ["Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/100.png", "Usually found in power plants. Easily mistaken for a POKé BALL, they have zapped many people."),
+    new Pokemon("Electrode", 101, "Electric", 1.2, 66.6, "Ball Pokémon", ["Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png", "It stores electric energy under very high pressure. It often explodes with little or no provocation."),
+    new Pokemon("Exeggcute", 102, "Grass/Psychic", 0.4, 2.5, "Egg Pokémon", ["Fire", "Ice", "Bug", "Flying", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/102.png", "Often mistaken for eggs. When disturbed, they quickly gather and attack in swarms."),
+    new Pokemon("Exeggutor", 103, "Grass/Psychic", 2.0, 120.0, "Coconut Pokémon", ["Fire", "Ice", "Bug", "Flying", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/103.png", "Legend has it that on rare occasions, one of its heads will drop off and continue on as an EXEGGCUTE."),
+    new Pokemon("Cubone", 104, "Ground", 0.4, 6.5, "Lonely Pokémon", ["Water", "Grass", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/104.png", "Because it never removes its skull helmet, no one has ever seen this POKéMON's real face."),
+    new Pokemon("Marowak", 105, "Ground", 1.0, 45.0, "Bone Keeper Pokémon", ["Water", "Grass", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/105.png", "The bone it holds is its key weapon. It throws the bone skillfully like a boomerang to KO targets."),
+    new Pokemon("Hitmonlee", 106, "Fighting", 1.5, 49.8, "Kicking Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/106.png", "When in a hurry, its legs lengthen progressively. It runs smoothly with extra long, loping strides."),
+    new Pokemon("Hitmonchan", 107, "Fighting", 1.4, 50.2, "Punching Pokémon", ["Flying", "Psychic", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png", "While apparently doing nothing, it fires punches in lightning fast volleys that are impossible to see."),
+    new Pokemon("Lickitung", 108, "Normal", 1.2, 65.5, "Licking Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/108.png", "Its tongue can be extended like a chameleon's. It leaves a tingling sensation when it licks enemies."),
+    new Pokemon("Koffing", 109, "Poison", 0.6, 1.0, "Poison Gas Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png", "Because it stores several kinds of toxic gases in its body, it is prone to exploding without warning."),
+    new Pokemon("Weezing", 110, "Poison", 1.2, 9.5, "Toxic Pokémon", ["Ground", "Psychic"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/110.png", "Where two kinds of poison gases meet, 2 KOFFINGs can fuse into a WEEZING over many years."),
+    new Pokemon("Rhyhorn", 111, "Ground/Rock", 1.0, 115.0, "Spikes Pokémon", ["Water", "Grass", "Ice", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/111.png", "A POKéMON with a one-track mind. Once it charges,  it won't stop running until it falls asleep."),
+    new Pokemon("Rhydon", 112, "Ground/Rock", 1.9, 120.0, "Drill Pokémon", ["Water", "Grass", "Ice", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/112.png", "Protected by an armor-like hide, it is capable of living in molten lava of 3,600 degrees."),
+    new Pokemon("Chansey", 113, "Normal", 1.1, 34.6, "Egg Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/113.png", "A rare and elusive POKéMON that is said to bring happiness to those who manage to get it."),
+    new Pokemon("Tangela", 114, "Grass", 1.0, 35.0, "Vine Pokémon", ["Fire", "Ice", "Poison", "Flying"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/114.png", "The whole body is swathed with wide vines that are similar to sea­ weed. Its vines shake as it walks."),
+    new Pokemon("Kangaskhan", 115, "Normal", 2.2, 210.0, "Parent Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/115.png", "The infant rarely ventures out of its mother's protective pouch until it is 3 years old."),
+    new Pokemon("Horsea", 116, "Water", 0.4, 8.0, "Seahorse Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/116.png", "Known to shoot down flying bugs with precision blasts of ink from the surface of the water."),
+    new Pokemon("Seadra", 117, "Water", 1.2, 25.0, "Seahorse Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/117.png", "Capable of swim­ ming backwards by rapidly flapping its wing-like pectoral fins and stout tail."),
+    new Pokemon("Goldeen", 118, "Water", 0.6, 15.0, "Goldfish Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/118.png", "Its tail fin billows like an elegant ballroom dress, giving it the nickname of the Water Queen."),
+    new Pokemon("Seaking", 119, "Water", 1.3, 39.0, "Goldfish Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/119.png", "In the autumn spawning season, they can be seen swimming powerfully up rivers and creeks."),
+    new Pokemon("Staryu", 120, "Water", 0.8, 34.5, "Starshape Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/120.png", "If its body is torn, it can grow back if the red core remains. The core flashes at midnight."),
+    new Pokemon("Starmie", 121, "Water/Psychic", 1.1, 80.0, "Mysterious Pokémon", ["Electric", "Grass", "Bug", "Ghost"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/121.png", "Its central core glows with the seven colors of the rainbow. Some people value the core as a gem."),
+    new Pokemon("Mr. Mime", 122, "Psychic", 1.3, 54.5, "Barrier Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/122.png", "If interrupted while it is miming, it will slap around the offender with its broad hands."),
+    new Pokemon("Scyther", 123, "Bug/Flying", 1.5, 56.0, "Mantis Pokémon", ["Electric", "Ice", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/123.png", "With ninja-like agility and speed, it can create the illusion that there is more than one."),
+    new Pokemon("Jynx", 124, "Ice/Psychic", 1.4, 40.6, "Human Shape Pokémon", ["Fire", "Bug", "Rock", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/124.png", "It seductively wiggles its hips as it walks. It can cause people to dance in unison with it."),
+    new Pokemon("Electabuzz", 125, "Electric", 1.1, 61.0, "Electric Pokémon", ["Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png", "Normally found near power plants, they can wander away and cause major blackouts in cities."),
+    new Pokemon("Magmar", 126, "Fire", 1.3, 44.5, "Spitfire Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/126.png", "Its body always burns with an orange glow that enables it to hide perfectly among flames."),
+    new Pokemon("Pinsir", 127, "Bug", 1.5, 55.0, "Stag Beetle Pokémon", ["Fire", "Flying", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/127.png", "If it fails to crush the victim in its pincers, it will swing it around and toss it hard."),
+    new Pokemon("Tauros", 128, "Normal", 1.4, 88.4, "Wild Bull Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/128.png", "When it targets an enemy, it charges furiously while whipping its body with its long tails."),
+    new Pokemon("Magikarp", 129, "Water", 0.9, 10.0, "Fish Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/129.png", "In the distant past, it was somewhat stronger than the horribly weak descendants that exist today."),
+    new Pokemon("Gyarados", 130, "Water/Flying", 6.5, 235.0, "Atrocious Pokémon", ["Electric", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/130.png", "Once it begins to rampage, a GYARADOS will burn everything down, even in a harsh storm."),
+    new Pokemon("Lapras", 131, "Water/Ice", 2.5, 220.0, "Transport Pokémon", ["Electric", "Grass", "Rock", "Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/131.png", "A POKéMON that has been over­ hunted almost to extinction. It can ferry people across the water."),
+    new Pokemon("Ditto", 132, "Normal", 0.3, 4.0, "Transform Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/132.png", "Capable of copying an enemy's genetic code to instantly transform itself into a duplicate of the enemy."),
+    new Pokemon("Eevee", 133, "Normal", 0.3, 6.5, "Evolution Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png", "Its genetic code is irregular. It may mutate if it is exposed to radiation from element STONEs."),
+    new Pokemon("Vaporeon", 134, "Water", 1.0, 29.0, "Bubble Jet Pokémon", ["Electric", "Grass"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/134.png", "Lives close to water. Its long tail is ridged with a fin which is often mistaken for a mermaid's."),
+    new Pokemon("Jolteon", 135, "Electric", 0.8, 24.5, "Lightning Pokémon", ["Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/135.png", "It accumulates negative ions in the atmosphere to blast out 10000- volt lightning bolts."),
+    new Pokemon("Flareon", 136, "Fire", 0.9, 25.0, "Flame Pokémon", ["Water", "Ground", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/136.png", "When storing thermal energy in its body, its temperature could soar to over 1600 degrees."),
+    new Pokemon("Porygon", 137, "Normal", 0.8, 36.5, "Virtual Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/137.png", "A POKéMON that consists entirely of programming code. Capable of moving freely in cyberspace."),
+    new Pokemon("Omanyte", 138, "Rock/Water", 0.4, 7.5, "Spiral Pokémon", ["Electric", "Grass", "Fighting", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/138.png", "Although long extinct, in rare cases, it can be genetically resurrected from fossils."),
+    new Pokemon("Omastar", 139, "Rock/Water", 1.0, 35.0, "Spiral Pokémon", ["Electric", "Grass", "Fighting", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png", "A prehistoric POKéMON that died out when its heavy shell made it impossible to catch prey."),
+    new Pokemon("Kabuto", 140, "Rock/Water", 0.5, 11.5, "Shellfish Pokémon", ["Electric", "Grass", "Fighting", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/140.png", "A POKéMON that was resurrected from a fossil found in what was once the ocean floor eons ago."),
+    new Pokemon("Kabutops", 141, "Rock/Water", 1.3, 40.5, "Shellfish Pokémon", ["Electric", "Grass", "Fighting", "Ground"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/141.png", "Its sleek shape is perfect for swim­ ming. It slashes prey with its claws and drains the body fluids."),
+    new Pokemon("Aerodactyl", 142, "Rock/Flying", 1.8, 59.0, "Fossil Pokémon", ["Water", "Electric", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/142.png", "A Pokémon that roamed the skies in the dinosaur era. Its teeth are like saw blades."),
+    new Pokemon("Snorlax", 143, "Normal", 2.1, 460.0, "Sleeping Pokémon", ["Fighting"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png", "Very lazy. Just eats and sleeps. As its rotund bulk builds, it becomes steadily more slothful."),
+    new Pokemon("Articuno", 144, "Ice/Flying", 1.7, 55.4, "Freeze Pokémon", ["Rock", "Electric", "Fire", "Steel"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/144.png", "A legendary bird POKéMON that is said to appear to doomed people who are lost in icy mountains."),
+    new Pokemon("Zapdos", 145, "Electric/Flying", 1.6, 52.6, "Electric Pokémon", ["Rock", "Ice"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png", "A legendary bird POKéMON that is said to appear from clouds while dropping enormous lightning bolts."),
+    new Pokemon("Moltres", 146, "Fire/Flying", 2.0, 60.0, "Flame Pokémon", ["Water", "Electric", "Rock"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/146.png", "Known as the legendary bird of fire. Every flap of its wings creates a dazzling flash of flames."),
+    new Pokemon("Dratini", 147, "Dragon", 1.8, 3.3, "Dragon Pokémon", ["Ice", "Dragon", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/147.png", "Long considered a mythical POKéMON until recently when a small colony was found living underwater."),
+    new Pokemon("Dragonair", 148, "Dragon", 4.0, 16.5, "Dragon Pokémon", ["Ice", "Dragon", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/148.png", "A mystical POKéMON that exudes a gentle aura. Has the ability to change climate conditions."),
+    new Pokemon("Dragonite", 149, "Dragon/Flying", 2.2, 210.0, "Dragon Pokémon", ["Ice", "Rock", "Dragon", "Fairy"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/149.png", "An extremely rarely seen marine POKéMON. Its intelligence is said to match that of humans."),
+    new Pokemon("Mewtwo", 150, "Psychic", 2.0, 122.0, "Genetic Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png", "It was created by a scientist after years of horrific gene splicing and DNA engineering experiments."),
+    new Pokemon("Mew", 151, "Psychic", 0.4, 4.0, "New Species Pokémon", ["Bug", "Ghost", "Dark"], "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/151.png", "So rare that it is still said to be a mirage by many experts. Only a few people have seen it worldwide.")
 ];
 
-console.log("Pokemons: ", pokemon_pool);
-
-const normalTypePokemon = pokemon_pool.filter(function(pokemon) {
-    return pokemon.type.includes("Normal");
-});
-
-console.log("Pokemons de tipo Normal: ", normalTypePokemon);
-
-const normalTypePokemonSimple = normalTypePokemon.map(function(pokemon) {
-    return {
-        name: pokemon.name,
-        number: pokemon.number
-    };
-});
-
-console.log("Pokemons de tipo Normal (simplificado): ", normalTypePokemonSimple); 
-
 document.addEventListener("DOMContentLoaded", function () {
+    paintPokemon(pokemon_pool); // Pintar todos los Pokémon al cargar la página
+});
+
+function searchPokemon() {
+  const searchInput = document.getElementById("search-input").value.toLowerCase();
+
+  const filteredPokemon = pokemon_pool.filter(function (pokemon) {
+    return pokemon.name.toLowerCase().includes(searchInput);
+  });
+  console.log("Buscando Pokémon: ", searchInput);
+  paintPokemon(filteredPokemon);
+}
+
+function paintPokemon(pool) {
   const pokemonList = document.getElementById("pokemon-container");
-  pokemon_pool.forEach(function (pokemon) {
-    const pokemonItem = pokemonList.insertAdjacentHTML('beforeend',
+  pokemonList.innerHTML = ""; // Limpiar la lista antes de pintar los resultados
+
+  pool.forEach(function (pokemon) {
+    pokemonList.insertAdjacentHTML('beforeend',
         '        <div class="column is-one-quarter">' +
         '          <div class="card">' +
         '            <div class="card-image">' +
         '              <figure class="image is-4by3">' +
-        '                <img src="https://bulma.io/assets/images/placeholders/1280x960.png" alt="Placeholder image" />' +
+        '                <img src="' + pokemon.img + '" alt="' + pokemon.name + ' image" />' +
         "              </figure>" +
         "            </div>" +
         '            <div class="card-content">' +
         '              <div class="media">' +
         '                <div class="media-content">' +
-        '                  <p class="title is-4">'+pokemon.name+'</p>' +
-        '                  <p class="subtitle is-6">No. '+pokemon.number+'</p>' +
+        '                  <p class="title is-4">' + pokemon.name + '</p>' +
+        '                  <p class="subtitle is-6">No. ' + pokemon.number + '</p>' +
         "                </div>" +
         "              </div>" +
         '              <div class="content">' +
-        "                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus nec" +
-        '                iaculis mauris. <a>@bulmaio</a>. <a href="#">#css</a>' +
-        '                <a href="#">#responsive</a>' +
+        '                ' + pokemon.description +
         "              </div>" +
         "            </div>" +
         "          </div>" +
         "        </div>",
     );
-    console.log("Pokemon agregado: ", pokemon.name);
-  });
 });
+}

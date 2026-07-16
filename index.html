@@ -14,9 +14,24 @@
   <!-- Sección de encabezado -->
   <header> </header>
   <!-- Sección del logo -->
-  <main>
-    <img src="src/googlelogo.png" alt="Google Logo">
+  <main class="section">
+    <!-- <img src="src/googlelogo.png" alt="Google Logo"> -->
+     <h1 class="title is-1 has-text-centered">Pokédex</h1>
   </main>
+
+  <!-- Sección de Busqueda -->
+  <section class="section">
+    <div class="container">
+          <div class="columns">
+            <div class="column is-three-quarters">
+              <input class="input is-rounded" type="text" placeholder="Buscar Pokémon" id="search-input">
+            </div>
+            <div class="column is-one-quarter">
+              <button class="button is-info is-rounded is-fullwidth" id="search-button" onclick="searchPokemon()">Buscar</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Sección de Pokemons -->
   <section id="pokemon-section">
